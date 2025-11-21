@@ -1,52 +1,52 @@
 # API Reference
 
-Teljes API dokumentáció a WooCommerce Subscriptions bővítményhez (v8.1.0).
+Complete API documentation for WooCommerce Subscriptions extension (v8.1.0).
 
-## 📋 Tartalom Áttekintő
+## 📋 Content Overview
 
 ### ✨ Core Classes Documentation
-**Fájl:** [core-classes.md](core-classes.md)
+**File:** [core-classes.md](core-classes.md)
 
-Részletes dokumentáció a 6 fő osztályról, összesen **150+ metódussal**:
+Detailed documentation for 6 core classes with **150+ methods** total:
 
-#### 1. **WC_Subscription** (50+ metódus)
-A fő subscription objektum osztály. Extends WC_Order.
+#### 1. **WC_Subscription** (50+ methods)
+The main subscription object class. Extends WC_Order.
 
-**Főbb területek:**
-- Constructor és alapvető műveletek
-- Dátum kezelés (get/update/calculate dates)
-- Fizetés kezelés (payment methods, tokens)
-- Státusz kezelés (status transitions)
+**Main areas:**
+- Constructor and basic operations
+- Date management (get/update/calculate dates)
+- Payment handling (payment methods, tokens)
+- Status management (status transitions)
 - Related orders (renewals, switches)
-- Meta data és properties
-- Validation és helper metódusok
+- Meta data and properties
+- Validation and helper methods
 
-**Példa metódusok:**
-- `get_date()` - Bármilyen dátum lekérdezése
-- `update_dates()` - Dátumok frissítése
-- `update_status()` - Státusz változtatás
-- `calculate_date()` - Következő dátum kalkuláció
-- `get_related_orders()` - Kapcsolódó orderek
+**Example methods:**
+- `get_date()` - Get any date
+- `update_dates()` - Update dates
+- `update_status()` - Change status
+- `calculate_date()` - Calculate next date
+- `get_related_orders()` - Get related orders
 
-#### 2. **WC_Subscriptions_Manager** (20+ metódus)
-Subscription lifecycle és műveletek kezelése.
+#### 2. **WC_Subscriptions_Manager** (20+ methods)
+Subscription lifecycle and operations management.
 
-**Főbb területek:**
-- Subscription lekérdezések (get subscriptions)
-- User subscriptions (felhasználói előfizetések)
-- Státusz transitions (aktiválás, lemondás, stb.)
+**Main areas:**
+- Subscription queries (get subscriptions)
+- User subscriptions
+- Status transitions (activation, cancellation, etc.)
 - Payment processing
 - Scheduled actions
 
-**Példa metódusok:**
-- `get_users_subscriptions()` - User előfizetései
-- `activate_subscriptions_for_order()` - Order alapú aktiválás
-- `process_subscription_payment_failure_on_order()` - Fizetési hiba kezelés
+**Example methods:**
+- `get_users_subscriptions()` - Get user subscriptions
+- `activate_subscriptions_for_order()` - Activate based on order
+- `process_subscription_payment_failure_on_order()` - Handle payment failure
 
-#### 3. **WC_Subscriptions_Product** (15+ metódus)
-Subscription termékek kezelése - static metódusok.
+#### 3. **WC_Subscriptions_Product** (15+ methods)
+Subscription product management - static methods.
 
-**Főbb területek:**
+**Main areas:**
 - Product validation (is subscription?)
 - Price getters (regular, sale, sign-up fee)
 - Period getters (interval, period, length)
@@ -54,17 +54,17 @@ Subscription termékek kezelése - static metódusok.
 - Product metadata
 - Price string formatting
 
-**Példa metódusok:**
-- `is_subscription()` - Termék típus ellenőrzés
-- `get_price()` - Termék ár lekérdezés
-- `get_period()` - Billing periódus
-- `get_sign_up_fee()` - Belépési díj
-- `get_price_string()` - Formázott ár string
+**Example methods:**
+- `is_subscription()` - Check product type
+- `get_price()` - Get product price
+- `get_period()` - Get billing period
+- `get_sign_up_fee()` - Get sign-up fee
+- `get_price_string()` - Get formatted price string
 
-#### 4. **WC_Subscriptions_Cart** (30+ metódus)
-Cart és checkout subscription műveletek - static metódusok.
+#### 4. **WC_Subscriptions_Cart** (30+ methods)
+Cart and checkout subscription operations - static methods.
 
-**Főbb területek:**
+**Main areas:**
 - Cart detection (contains subscription?)
 - Recurring total calculations
 - Trial period handling
@@ -72,44 +72,46 @@ Cart és checkout subscription műveletek - static metódusok.
 - Shipping management
 - Cart display methods
 
-**Példa metódusok:**
-- `cart_contains_subscription()` - Subscription a kosárban?
-- `get_recurring_cart_key()` - Recurring cart azonosítás
-- `calculate_subscription_totals()` - Összegek kalkuláció
-- `get_cart_subscription_string()` - Display string
+**Example methods:**
+- `cart_contains_subscription()` - Is subscription in cart?
+- `get_recurring_cart_key()` - Get recurring cart identifier
+- `calculate_subscription_totals()` - Calculate totals
+- `get_cart_subscription_string()` - Get display string
 
-#### 5. **WC_Subscriptions_Order** (20+ metódus)
-Order és subscription kapcsolatok - static metódusok.
+#### 5. **WC_Subscriptions_Order** (20+ methods)
+Order and subscription relationships - static methods.
 
-**Főbb területek:**
+**Main areas:**
 - Order validation (is renewal, is switch?)
 - Subscription data extraction from orders
 - Total calculations
 - User order queries
 - Order-subscription relationships
 
-**Példa metódusok:**
-- `get_subscriptions_for_order()` - Order subscriptionjei
-- `get_total_initial_payment()` - Kezdő fizetés
-- `get_meta()` - Subscription meta orderből
+**Example methods:**
+- `get_subscriptions_for_order()` - Get order subscriptions
+- `get_total_initial_payment()` - Get initial payment
+- `get_meta()` - Get subscription meta from order
 
-#### 6. **WC_Subscriptions_Renewal_Order** (8 metódus)
-Renewal order processing és lifecycle.
+#### 6. **WC_Subscriptions_Renewal_Order** (8 methods)
+Renewal order processing and lifecycle.
 
-**Főbb területek:**
+**Main areas:**
 - Renewal payment processing
 - Order lifecycle management
 - Subscription synchronization
 - Date management
 
-**Példa metódusok:**
-- `create_renewal_order()` - Renewal order létrehozás
-- `process_renewal_payment()` - Fizetés feldolgozás
+**Example methods:**
+- `create_renewal_order()` - Create renewal order
+- `process_renewal_payment()` - Process payment
 
 ---
 
-### REST API
-**Forrás:** [SOURCES.md](../SOURCES.md)
+### REST API Documentation
+**File:** [rest-api.md](rest-api.md)
+
+Complete REST API documentation with cURL, JavaScript, and PHP examples.
 
 #### Endpoints
 - **POST** `/wp-json/wc/v3/subscriptions` - Create subscription
@@ -118,6 +120,8 @@ Renewal order processing és lifecycle.
 - **PUT** `/wp-json/wc/v3/subscriptions/<id>` - Update subscription
 - **DELETE** `/wp-json/wc/v3/subscriptions/<id>` - Delete subscription
 - **POST** `/wp-json/wc/v3/subscriptions/batch` - Batch operations
+- **POST** `/wp-json/wc/v3/subscriptions/<id>/notes` - Create note
+- **GET** `/wp-json/wc/v3/subscriptions/<id>/orders` - Get related orders
 
 #### Authentication
 - API Key-based authentication
@@ -133,74 +137,64 @@ Renewal order processing és lifecycle.
 
 ---
 
-### Helper Functions (Tervezett)
-A következő dokumentációs fájlok készülnek:
-- `subscription-functions.md` - Core subscription functions
-- `date-functions.md` - Date and time helpers
-- `payment-functions.md` - Payment processing functions
-- `status-functions.md` - Status management
-
-### Data Structures (Tervezett)
-- `subscription-object.md` - Subscription data structure
-- `subscription-meta.md` - Meta data reference
-- `status-types.md` - Available status types
-- `period-intervals.md` - Billing period definitions
-
----
-
-## 📚 Kapcsolódó Dokumentáció
+## 📚 Related Documentation
 
 ### Hooks Reference
-A [Hooks](../hooks/) szekcióban található **800+ hook** részletes dokumentációja:
+The [Hooks](../hooks/) section contains detailed documentation of **800+ hooks**:
 - Lifecycle hooks
 - Payment hooks
 - Product hooks
 - Cart hooks
 - Date hooks
-- És még sok más...
+- And many more...
 
-### Code Examples
-Az [Examples](../examples/) szekcióban valós használati példák.
+### Data Retrieval Guide
+The [Data Retrieval Guide](../guides/data-retrieval-queries.md) contains **180+ query examples**:
+- Get user subscriptions
+- Query by status, product, customer
+- Get subscription items
+- Access financial data
+- Work with dates
 
 ---
 
 ## 🎯 API Conventions
 
 ### Naming Conventions
-- **Classes:** `WC_Subscription*` vagy `WCS_*` prefix
-- **Methods:** `snake_case` formátum
-- **Properties:** `snake_case` formátum
-- **Hooks:** `woocommerce_subscription_*` vagy `wcs_*` prefix
+- **Classes:** `WC_Subscription*` or `WCS_*` prefix
+- **Methods:** `snake_case` format
+- **Properties:** `snake_case` format
+- **Hooks:** `woocommerce_subscription_*` or `wcs_*` prefix
 
 ### Coding Standards
-- WordPress Coding Standards betartása
+- Follow WordPress Coding Standards
 - WooCommerce coding conventions
-- Type hints ahol lehetséges (PHP 7.4+)
-- DocBlock kommentek minden publikus metódusnál
+- Type hints where possible (PHP 7.4+)
+- DocBlock comments for all public methods
 
 ### Return Values
-- **Boolean** - Sikeres/sikertelen műveletek
-- **Object** - Subscription, Order objektumok
-- **Array** - Többszörös eredmények
-- **null** - Nem található
-- **WP_Error** - Hibák esetén (egyes esetekben)
+- **Boolean** - Success/failure operations
+- **Object** - Subscription, Order objects
+- **Array** - Multiple results
+- **null** - Not found
+- **WP_Error** - Error cases (in some scenarios)
 
 ### Error Handling
-- Exceptions kritikus hibáknál
-- WP_Error objektumok validációs hibáknál
-- Silent failures minimalizálása
-- Proper logging használata
+- Exceptions for critical errors
+- WP_Error objects for validation errors
+- Minimize silent failures
+- Use proper logging
 
 ---
 
-## 💡 Használati Tippek
+## 💡 Usage Tips
 
 ### Object-Oriented Approach
 ```php
-// Subscription objektum lekérése
+// Get subscription object
 $subscription = wcs_get_subscription( $subscription_id );
 
-// Metódus hívás
+// Call methods
 if ( $subscription && $subscription->has_status( 'active' ) ) {
     $next_payment = $subscription->get_date( 'next_payment' );
 }
@@ -208,7 +202,7 @@ if ( $subscription && $subscription->has_status( 'active' ) ) {
 
 ### Static Methods
 ```php
-// Static helper használata
+// Use static helpers
 if ( WC_Subscriptions_Product::is_subscription( $product ) ) {
     $price = WC_Subscriptions_Product::get_price( $product );
 }
@@ -216,26 +210,44 @@ if ( WC_Subscriptions_Product::is_subscription( $product ) ) {
 
 ### Hooks Integration
 ```php
-// Hook használata API metódusokkal
+// Use hooks with API methods
 add_action( 'woocommerce_subscription_status_updated', function( $subscription, $new_status, $old_status ) {
-    // API metódusok használata
+    // Use API methods
     $user_id = $subscription->get_user_id();
     $next_payment = $subscription->get_date( 'next_payment' );
 }, 10, 3 );
 ```
 
+### REST API Usage
+```php
+// Create subscription via REST API
+$response = wp_remote_post( 'https://example.com/wp-json/wc/v3/subscriptions', array(
+    'headers' => array(
+        'Authorization' => 'Basic ' . base64_encode( 'consumer_key:consumer_secret' ),
+        'Content-Type' => 'application/json'
+    ),
+    'body' => json_encode( array(
+        'customer_id' => 1,
+        'billing_period' => 'month',
+        'line_items' => array(
+            array( 'product_id' => 123, 'quantity' => 1 )
+        )
+    ) )
+) );
+```
+
 ---
 
-## 🔗 Források
+## 🔗 Sources
 
-- [Hivatalos dokumentáció](https://woocommerce.com/documentation/products/extensions/woocommerce-subscriptions/)
-- [REST API dokumentáció](https://woocommerce.github.io/subscriptions-rest-api-docs/)
+- [Official Documentation](https://woocommerce.com/documentation/products/extensions/woocommerce-subscriptions/)
+- [REST API Documentation](https://woocommerce.github.io/subscriptions-rest-api-docs/)
 - [WooCommerce API](https://woocommerce.github.io/code-reference/)
 - [WordPress Developer Resources](https://developer.wordpress.org/)
 
 ---
 
-**Verzió:** WooCommerce Subscriptions 8.1.0
+**Version:** WooCommerce Subscriptions 8.1.0
 **PHP Minimum:** 7.4
 **WooCommerce Minimum:** 10.2.0
 **WordPress Minimum:** 5.6+

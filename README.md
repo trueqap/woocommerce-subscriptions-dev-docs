@@ -60,6 +60,10 @@ Fast reference for the most common operations - **start here!**
   - `WC_Subscriptions_Cart` - Cart operations
   - `WC_Subscriptions_Order` - Order relationships
   - `WC_Subscriptions_Renewal_Order` - Renewal management
+- [REST API](docs/api-reference/rest-api.md)
+  - Complete REST API documentation with cURL, JavaScript, and PHP examples
+  - All endpoints with request/response examples
+  - Authentication and requirements
 
 ### Additional Documentation
 - [Guides](docs/guides/) - Step-by-step tutorials and best practices
